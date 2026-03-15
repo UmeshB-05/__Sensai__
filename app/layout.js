@@ -1,0 +1,50 @@
+import { Inter } from "next/font/google";
+import "./globals.css";
+import { ThemeProvider } from "@/components/theme-provider"
+// import { Header } from "@/components/header";
+import { ClerkProvider } from "@clerk/nextjs";
+import { dark } from "@clerk/themes";
+import { Toaster } from "@/components/ui/sonner";
+import Heading from "@/components/head";
+
+const inter = Inter({ subsets: ['latin'] });
+
+export const metadata = {
+  title: "AI Career Coach",
+  description: "",
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <ClerkProvider appearance={{
+      baseTheme: dark
+    }} >
+      <html lang="en" suppressHydrationWarning>
+        <body
+          className={`${inter.className}`}
+        >
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="dark"
+            enableSystem
+            disableTransitionOnChange
+          >
+            {/* header */}
+            <Heading />
+            <main className="flex flex-col items-center justify-center min-h-screen text-center px-6">
+              {children}
+            </main>
+            <Toaster richColors />
+
+            {/* footer */}
+            <footer className="bg-muted/50 py-12 mt-auto">
+              <div className="container mx-auto px-4 text-center text-gray-200">
+                <p>Footer</p>
+              </div>
+            </footer>
+          </ThemeProvider>
+        </body>
+      </html>
+    </ClerkProvider>
+  );
+}
